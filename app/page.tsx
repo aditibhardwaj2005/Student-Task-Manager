@@ -5,11 +5,9 @@ import Sidebar from "@/components/dashboard/Sidebar";
 import Navbar from "@/components/dashboard/Navbar";
 import TaskCard from "@/components/task/Taskcard";
 import AddTaskModal from "@/components/task/AddTaskModal";
-// Day 6: Import shadcn Tabs structure for layout filtering
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function DashboardPage() {
-  // --- STATE SETUPS ---
   const [tasks, setTasks] = useState<any[]>([]);
   const [mounted, setMounted] = useState(false);
   const [editingTask, setEditingTask] = useState<any>(null);
@@ -50,16 +48,14 @@ export default function DashboardPage() {
     setEditingTask(null);
   };
 
-  // --- DAY 6: DERIVED STATE CALCULATIONS ---
   const totalTasks = tasks.length;
   const completedTasks = tasks.filter((t) => t.completed).length;
   const pendingTasks = tasks.filter((t) => !t.completed).length;
 
-  // --- DAY 6: DYNAMIC FILTER CONDITIONAL ---
   const filteredTasks = tasks.filter((task) => {
     if (currentFilter === "completed") return task.completed;
     if (currentFilter === "pending") return !task.completed;
-    return true; // "all"
+    return true;
   });
 
   if (!mounted) return null;
@@ -69,7 +65,6 @@ export default function DashboardPage() {
       <Sidebar />
 
       <div className="flex flex-1 flex-col overflow-y-auto">
-        {/* Your missing + Add Task button lives directly inside this Navbar components layer! */}
         <Navbar onAddTask={addTask} />
 
         <main className="p-6">
@@ -102,7 +97,6 @@ export default function DashboardPage() {
             </Tabs>
           </div>
 
-          {/* Render Loop using Filtered Tasks instead of Raw Tasks */}
           {filteredTasks.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-slate-400 bg-white border border-dashed rounded-xl">
               <p className="text-base font-medium">No assignments found in this view! 🎉</p>
@@ -122,7 +116,6 @@ export default function DashboardPage() {
           )}
         </main>
 
-        {/* DAY 5 & 6 EDIT MODAL: Moved safely inside the parent layout column wrapper */}
         {editingTask && (
           <AddTaskModal
             onAddTask={saveEdit}

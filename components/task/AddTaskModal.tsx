@@ -1,4 +1,4 @@
-"use client"; 
+"use client";
 
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -36,11 +36,10 @@ export default function AddTaskModal({ onAddTask }: { onAddTask: (task: any) => 
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      {/* We REMOVED asChild here so DialogTrigger builds its own clean, un-nested clickable button layer natively */}
       <DialogTrigger className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium shadow-sm h-10 px-4 py-2 rounded-md text-sm transition-colors">
         + Add New Task
       </DialogTrigger>
-      
+
       <DialogContent className="bg-white sm:max-w-[425px] rounded-xl p-6">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold text-slate-800">Create New Task</DialogTitle>
@@ -49,9 +48,9 @@ export default function AddTaskModal({ onAddTask }: { onAddTask: (task: any) => 
         <form onSubmit={handleSubmit} className="space-y-4 mt-2">
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-500 uppercase">Task Title</label>
-            <Input 
-              placeholder="e.g., Study for Math Test" 
-              value={title} 
+            <Input
+              placeholder="e.g., Study for Math Test"
+              value={title}
               onChange={(e) => setTitle(e.target.value)}
               className="border-slate-200 focus:border-indigo-500"
             />
@@ -59,9 +58,9 @@ export default function AddTaskModal({ onAddTask }: { onAddTask: (task: any) => 
 
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-500 uppercase">Description</label>
-            <Input 
-              placeholder="Brief description of requirements" 
-              value={description} 
+            <Input
+              placeholder="Brief description of requirements"
+              value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="border-slate-200 focus:border-indigo-500"
             />
@@ -70,8 +69,8 @@ export default function AddTaskModal({ onAddTask }: { onAddTask: (task: any) => 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1">
               <label className="text-xs font-semibold text-slate-500 uppercase">Priority</label>
-              <select 
-                value={priority} 
+              <select
+                value={priority}
                 onChange={(e) => setPriority(e.target.value)}
                 className="w-full h-10 px-3 rounded-md border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500"
               >
@@ -83,9 +82,9 @@ export default function AddTaskModal({ onAddTask }: { onAddTask: (task: any) => 
 
             <div className="space-y-1">
               <label className="text-xs font-semibold text-slate-500 uppercase">Due Date</label>
-              <Input 
-                type="date" 
-                value={dueDate} 
+              <Input
+                type="date"
+                value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
                 className="border-slate-200 focus:border-indigo-500"
               />
